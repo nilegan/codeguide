@@ -133,7 +133,7 @@
             color: var(--primary);
         }
 
-        /* мейн css */
+        /* Основной код css (стили) */
         main {
             margin-top: 80px;
         }
@@ -234,6 +234,7 @@
             box-shadow: var(--shadow);
             transition: var(--transition);
             border-top: 5px solid var(--primary);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.07);
             position: relative;
             overflow: hidden;
         }
@@ -241,6 +242,58 @@
         .language-card:hover {
             transform: translateY(-10px);
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        /* тонкая линия снизу карточки */
+        .language-card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            opacity: 0.4;
+        }
+
+        /* выдвигающаяся панель с кнопкой */
+        .card-resource {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            padding: 0.85rem 1.5rem;
+            transform: translateY(100%);
+            transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2;
+        }
+
+        .language-card:hover .card-resource {
+            transform: translateY(0);
+        }
+
+        .card-resource a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            letter-spacing: 0.01em;
+        }
+
+        .card-resource a i {
+            font-size: 0.82rem;
+            transition: transform 0.2s ease;
+        }
+
+        .card-resource a:hover i {
+            transform: translateX(4px);
         }
 
         .language-card.python {
@@ -649,6 +702,9 @@ print(f"Статус код: {response.status_code}")
 data = response.json()
 print(f"Версия API: {data.get('current_user_url')}")</code></pre>
                     </div>
+                    <div class="card-resource">
+                        <a href="#" class="resource-btn">Перейти к ресурсу <i class="fas fa-external-link-alt"></i></a>
+                    </div>
                 </div>
 
                 <!-- C++ -->
@@ -690,6 +746,9 @@ int main() {
     return 0;
 }</code></pre>
                     </div>
+                    <div class="card-resource">
+                        <a href="#" class="resource-btn">Перейти к ресурсу <i class="fas fa-external-link-alt"></i></a>
+                    </div>
                 </div>
 
                 <!-- жс -->
@@ -729,6 +788,9 @@ async function fetchData() {
 
 // Вызов асинхронной функции
 fetchData();</code></pre>
+                    </div>
+                    <div class="card-resource">
+                        <a href="#" class="resource-btn">Перейти к ресурсу <i class="fas fa-external-link-alt"></i></a>
                     </div>
                 </div>
             </div>
@@ -828,9 +890,11 @@ print(r.json())</code></pre>
                     <h3><i class="fas fa-book-open"></i> Документация</h3>
                     <ul class="features-list">
                         <li><i class="fas fa-external-link-alt"></i> <a href="https://docs.python.org/3/" target="_blank">Официальная документация Python</a></li>
-                        <li><i class="fas fa-external-link-alt"></i> <a href="https://isocpp.org/" target="_blank">C++ Reference</a></li>
-                        <li><i class="fas fa-external-link-alt"></i> <a href="https://developer.mozilla.org/ru/docs/Web/JavaScript" target="_blank">MDN JavaScript Guide</a></li>
-                        <li><i class="fas fa-external-link-alt"></i> <a href="https://rapidapi.com/collection/list-of-free-apis" target="_blank">Бесплатные API на RapidAPI</a></li>
+                        <li><i class="fas fa-external-link-alt"></i> <a href="https://learn.microsoft.com/ru-ru/cpp/?view=msvc-170" target="_blank">Официальная документация C++</a></li>
+                        <li><i class="fas fa-external-link-alt"></i> <a href="https://developer.mozilla.org/ru/docs/Web/JavaScript" target="_blank">Официальная документация JavaScript</a></li>
+                        <li><i class="fas fa-external-link-alt"></i> <a href="https://practicum.yandex.ru/blog/chto-takoe-rest-api-i-kak-rabotaet/" target="_blank">REST API: что это такое и как работает</a></li>
+                        <li><i class="fas fa-external-link-alt"></i> <a href="https://docs.github.com/ru/graphql" target="_blank">Документация по API GraphQL от GitHub</a></li>
+                        <li><i class="fas fa-external-link-alt"></i> <a href="https://developer.mozilla.org/ru/docs/Web/API/WebSockets_API" target="_blank">Документация по WebSocket API</a></li>
                     </ul>
                 </div>
 
@@ -866,7 +930,7 @@ print(r.json())</code></pre>
                 <h3>CodeGuide</h3>
                 <p>Образовательный проект для изучения программирования. Все материалы собраны в одном месте для удобного доступа.</p>
                 <div class="social-links">
-                    <a href="https://github.com/nilegan/codeguide"><i class="fab fa-github"></i></a>
+                    <a href="#"><i class="fab fa-github"></i></a>
                 </div>
             </div>
 
@@ -1023,5 +1087,4 @@ print(r.json())</code></pre>
     });
 </script>
 </body>
-
 </html>
